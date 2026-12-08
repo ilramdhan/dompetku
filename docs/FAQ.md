@@ -71,7 +71,7 @@ Indonesian and English. Use the **ID/EN** switch in the sidebar (header on mobil
 <details>
 <summary><strong>Can I change the currency?</strong></summary>
 
-Each account, transaction and subscription is **IDR or USD** (enforced by the database). Totals and net worth are shown in IDR, converting USD with the daily exchange rate (from open.er-api.com; `FALLBACK_USD_IDR` is used only if that fails before any rate is stored). Other currencies are not supported out of the box — adding one means changing the database constraints and the formatting code.
+Each account, transaction and subscription is **IDR or USD** (enforced by the database). Totals and net worth are shown in IDR, converting USD with the daily exchange rate (from open.er-api.com, with a second source if it fails; `FALLBACK_USD_IDR` is used only if both fail before any rate is stored). Other currencies are not supported out of the box — adding one means changing the database constraints and the formatting code.
 
 </details>
 

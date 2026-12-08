@@ -64,7 +64,7 @@ Versions are taken from `package.json` (`^` means "this version or a compatible 
 | Fonts              | Bricolage Grotesque, Figtree, JetBrains Mono (from Fontsource)             | —                                             | Self-hosted in `public/fonts` (SIL Open Font License), so no third-party font requests.                                                                  |
 
 Other external services used by the server: [open.er-api.com](https://open.er-api.com) for the
-USD→IDR rate (with `FALLBACK_USD_IDR` as backup), [gold-api.com](https://gold-api.com) for the
+USD→IDR rate (a second er-api-shaped source if it fails, then `FALLBACK_USD_IDR`), [gold-api.com](https://gold-api.com) for the
 world gold price and the public Antam (Logam Mulia) price page for Indonesian gold prices.
 
 ## System diagram
