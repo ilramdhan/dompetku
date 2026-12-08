@@ -5,6 +5,7 @@ import { addDays, addMonthsKeepDay, diffDays, monthRange, shiftMonth, todayStr }
 import type { ExternalTx, TransactionInput } from "./schemas";
 import { dupKey } from "./csv";
 import { fetchAll } from "./paginate";
+import { fetchUsdIdr } from "./fx";
 import { planGoalFunds } from "./goals";
 import { receiptColumns } from "./receipts";
 import { budgetPercent } from "./budget";
@@ -158,10 +159,8 @@ async function loadUsdIdr(d: string): Promise<{ rate: number; fresh: boolean }> 
     .maybeSingle();
   if (cached.data) return { rate: Number(cached.data.rate), fresh: true };
   try {
-    const res = await fetch("https://open.er-api.com/v6/latest/USD");
-    const j = (await res.json()) as { rates?: Record<string, unknown> } | null;
-    const rate = Number(j?.rates?.["IDR"]);
-    if (rate > 0) {
+    const rate = await fetchUsdIdr();
+    if (rate) {
       await db().from("fx_rates").upsert({ rate_date: d, base: "USD", quote: "IDR", rate });
       return { rate, fresh: true };
     }
